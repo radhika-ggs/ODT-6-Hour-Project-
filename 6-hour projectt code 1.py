@@ -24,13 +24,13 @@ BLUE  = (0, 0, 255)
 GREEN = (0, 255, 0)
 RED   = (255, 0, 0)
 OFF   = (0, 0, 0)
-TOUCH_THRESHOLD = 400
+TOUCH_THRESHOLD = 400 #we picked this after testing the touchpoints
 
 # FAIL CASE FUNCTION
 def fail_animation():
     buzzer.value(1)        # Turn buzzer on
     ring.fill(RED)         # Make the whole ring red
-    ring.write()           # Push data to LEDs
+    ring.write()          
     time.sleep(1)          # Wait for 1 second
     buzzer.value(0)        # Turn buzzer off
     ring.fill(OFF)         # Clear the ring
@@ -43,7 +43,7 @@ def play_game():
     ring.write()
 
     # The game continues until 4 rounds are completed (filling 16 ring LEDs)
-    while rounds_won < 4:
+    while rounds_won < 4:  #only conducts 4 rounds
         
         # DIFFICULTY RAMPING CALCULATION 
         # Starts at 3, increases to 7 max
@@ -130,7 +130,7 @@ def play_game():
 
     # VICTORY SEQUENCE 
     print("Victory!")
-    for _ in range(5): # Flash the ring green 5 times
+    for _ in range(5): # Flash the ring green 5 times and buzzer
         ring.fill(GREEN)
         buzzer.on()
         ring.write()
